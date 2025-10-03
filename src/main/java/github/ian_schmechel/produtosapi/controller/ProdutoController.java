@@ -4,6 +4,7 @@ import github.ian_schmechel.produtosapi.model.Produto;
 import github.ian_schmechel.produtosapi.repository.ProdutoRepository;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -40,5 +41,10 @@ public class ProdutoController {
                                @RequestBody Produto produto){
         produto.setId(id);
         produtoRepository.save(produto);
+    }
+
+    @GetMapping
+    public List<Produto> buscarTodos(@RequestParam("nome") String nome){
+        return produtoRepository.findByNome(nome);
     }
 }
